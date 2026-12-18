@@ -1,0 +1,28 @@
+# Local tools, virtual environments and build products
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+build/
+*.o
+*.elf
+*.hex
+*.bin
+*.exe
+node_modules/
+
+# Measurements, calibrations and recordings stay with the test rig
+balance_logs/
+Nano PID Presets/
+Nano Tuning Sessions/
+Trajectory Mappings/
+horn_recording_*.txt
+*.csv
+*.log
+*.jsonl

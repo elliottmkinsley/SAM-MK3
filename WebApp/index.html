@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#14171c">
+  <title>S.A.M. Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>S.A.M. Control</h1>
+        <p id="linkText" class="muted">Not connected</p>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span id="modePill" class="pill">—</span>
+      <span id="tiltText" class="muted mono"></span>
+    </div>
+    <button id="connectBtn" class="btn primary">Connect</button>
+  </header>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <main class="grid">
+    <!-- DRIVE -->
+    <section class="card drive">
+      <h2>Drive</h2>
+      <div class="joy-wrap">
+        <div id="joy" class="joy" aria-label="Drive joystick: hold and drag to walk, let go to stop">
+          <div class="joy-ring"></div>
+          <div id="knob" class="knob"></div>
+          <span class="joy-label up">Forward</span>
+          <span class="joy-label left">Left</span>
+          <span class="joy-label right">Right</span>
+          <span class="joy-label down">Back</span>
+        </div>
+        <p class="hint">Hold &amp; drag to walk · let go to stop</p>
+      </div>
+      <div class="row">
+        <button id="walkBtn" class="btn go needs-link">▶ Walk</button>
+        <button id="stopBtn" class="btn stop needs-link">■ Stop</button>
+      </div>
+      <div class="row">
+        <button id="standBtn" class="btn needs-link">Stand</button>
+        <button id="homeBtn" class="btn needs-link">Rest</button>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="card show">
+      <h2>Actions</h2>
+      <div class="actions">
+        <button class="btn act needs-link" data-mode="10"><b>↻</b>Spin<small>clockwise</small></button>
+        <button class="btn act needs-link" data-mode="11"><b>↺</b>Spin<small>counter-clockwise</small></button>
+        <button class="btn act needs-link" data-mode="12"><b>🤝</b>Shake<small>offers a paw</small></button>
+        <button class="btn act needs-link" data-mode="13"><b>🐕</b>Sit<small>holds until next</small></button>
+        <button class="btn act demo needs-link" data-mode="8"><b>1</b>Demo 1<small>seek &amp; sit</small></button>
+        <button class="btn act demo needs-link" data-mode="9"><b>2</b>Demo 2<small>tricks</small></button>
+        <button class="btn act vision needs-link" data-mode="6"><b>◎</b>Tracking<small>find iPad, walk to it</small></button>
+        <button class="btn act vision needs-link" data-mode="14"><b>⌕</b>Quick search<small>turn, level, look</small></button>
+        <button class="btn act needs-link" data-mode="15"><b>⚖</b>Balance<small>on two legs</small></button>
+      </div>
+      <p class="hint">Actions go back to standing when done. Demos start 3 s after you tap. Stop or Stand ends anything.</p>
+
+      <h3>When switched on</h3>
+      <div id="bootSeg" class="seg needs-link-group" role="radiogroup" aria-label="Power-on behaviour">
+        <button data-boot="1">Stand</button>
+        <button data-boot="8">Demo 1</button>
+        <button data-boot="9">Demo 2</button>
+        <button data-boot="6">Vision</button>
+        <button data-boot="7">Walk</button>
+      </div>
+      <p class="hint">Saved on the robot. Film with no tablet: it starts ~5 s after power-on.</p>
+    </section>
+
+    <!-- GAIT -->
+    <section class="card gait">
+      <h2>Gait</h2>
+      <div id="kindSeg" class="seg" role="radiogroup" aria-label="Gait type">
+        <button data-kind="0">Trot<small> · diagonal pairs</small></button>
+        <button data-kind="1">Crawl<small> · one leg at a time</small></button>
+      </div>
+      <p id="kindHint" class="hint"></p>
+      <div id="presetSeg" class="seg" role="radiogroup" aria-label="Gait preset"></div>
+      <div id="sliders"></div>
+      <p id="estimate" class="estimate"></p>
+      <div class="row">
+        <button id="loadBtn" class="btn needs-link">Load from robot</button>
+        <button id="saveBtn" class="btn primary needs-link">Save to robot</button>
+      </div>
+      <p class="hint">Changes apply live while walking. Save keeps them after power-off.</p>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    <span id="modeHint"></span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
